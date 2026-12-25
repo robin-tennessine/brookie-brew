@@ -1,0 +1,72 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body, #root { height: 100%; }
+
+:root {
+  --page-bg: radial-gradient(ellipse at top left, #f5ece0 0%, #f9f4ee 55%, #ede5da 100%);
+  --card-bg: linear-gradient(160deg, #ffffff 0%, #faf6f1 100%);
+  --card-border: 1px solid rgba(220, 214, 207, 0.7);
+  --card-shadow: 0 1px 2px rgba(0,0,0,0.04), 0 4px 16px rgba(0,0,0,0.04), inset 0 1px 0 rgba(255,255,255,0.9);
+  --table-header-bg: linear-gradient(160deg, #f9f4ee 0%, #f3ede4 100%);
+  --surface-flat: #ffffff;
+  --row-divider: #f4ede5;
+  --text-primary: #000000;
+  --text-secondary: #8c8480;
+  --text-muted: #b8b0a8;
+  --border-subtle: #e1dcd6;
+  --bar-primary: #000000;
+  --bar-secondary: #8c8480;
+  --bar-track: #e1dcd6;
+  --input-bg: #f9f4ee;
+  --input-bg-focus: #ffffff;
+  --input-border: #e1dcd6;
+  --input-border-focus: #000000;
+}
+
+[data-theme="dark"] {
+  --page-bg: radial-gradient(ellipse at top left, #131009 0%, #0d0b09 55%, #0a0806 100%);
+  --card-bg: linear-gradient(160deg, #1e1a16 0%, #181410 100%);
+  --card-border: 1px solid rgba(255, 255, 255, 0.07);
+  --card-shadow: 0 1px 2px rgba(0,0,0,0.4), 0 4px 16px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.04);
+  --table-header-bg: linear-gradient(160deg, #251f1b 0%, #1e1a16 100%);
+  --surface-flat: #1e1a16;
+  --row-divider: #1e1a16;
+  --text-primary: #f0e8df;
+  --text-secondary: #7a7068;
+  --text-muted: #4a4540;
+  --border-subtle: rgba(255, 255, 255, 0.09);
+  --bar-primary: #c8a97e;
+  --bar-secondary: #5c5248;
+  --bar-track: #2a2420;
+  --input-bg: rgba(255, 255, 255, 0.05);
+  --input-bg-focus: rgba(255, 255, 255, 0.09);
+  --input-border: rgba(255, 255, 255, 0.12);
+  --input-border-focus: rgba(240, 232, 223, 0.5);
+}
+
+body {
+  font-family: 'Balto', 'DM Sans', 'Sarabun', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  background: var(--page-bg);
+  min-height: 100vh;
+  color: var(--text-primary);
+}
+h1, h2, h3 { font-family: 'Balto', 'DM Sans', 'Sarabun', sans-serif; }
+
+.bk-input {
+  padding: 12px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: 'Balto', 'DM Sans', 'Sarabun', sans-serif;
+  outline: none;
+  transition: border-color 0.15s, background 0.15s;
+  width: 100%;
+  box-sizing: border-box;
+  color: var(--text-primary);
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+}
+.bk-input:focus {
+  background: var(--input-bg-focus);
+  border-color: var(--input-border-focus);
+}
+.bk-input::placeholder { color: var(--text-muted); }
