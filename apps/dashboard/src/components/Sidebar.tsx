@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { NavLink, useNavigate } from 'react-router-dom'
 import { LayoutDashboard, TrendingUp, Users, Package, Briefcase, LogOut, Sun, Moon, ChevronLeft, ChevronRight, X } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
@@ -65,8 +66,14 @@ export default function Sidebar({
   const { user, logout } = useAuth()
   const { theme, toggle } = useTheme()
   const navigate = useNavigate()
+  const [confirmLogout, setConfirmLogout] = useState(false)
 
   function handleLogout() {
+    setConfirmLogout(true)
+  }
+
+  function doLogout() {
+    setConfirmLogout(false)
     logout()
     navigate('/login')
     if (isMobile) onMobileClose()
@@ -103,6 +110,7 @@ export default function Sidebar({
   }
 
   return (
+    <>
     <aside style={asideStyle}>
 
       {/* Header */}
@@ -238,5 +246,74 @@ export default function Sidebar({
 
       </div>
     </aside>
+
+    {confirmLogout && (
+      <div
+        onClick={() => setConfirmLogout(false)}
+        style={{
+          position: 'fixed', inset: 0, zIndex: 1000,
+          background: 'rgba(0,0,0,0.35)',
+          backdropFilter: 'blur(6px)',
+          WebkitBackdropFilter: 'blur(6px)',
+          display: 'flex', alignItems: 'center', justifyContent: 'center',
+        }}
+      >
+        <div
+          onClick={e => e.stopPropagation()}
+          style={{
+            background: 'var(--surface-flat)',
+            border: '1px solid var(--border-subtle)',
+            borderRadius: 14,
+            padding: '28px 28px 24px',
+            width: 288,
+            boxShadow: '0 8px 40px rgba(0,0,0,0.14)',
+            animation: 'bk-fade-in 0.18s ease-out',
+          }}
+        >
+          <div style={{ fontSize: 15, fontWeight: 600, color: 'var(--text-primary)', marginBottom: 8, letterSpacing: '-0.01em', fontFamily: "'Playfair Display', serif" }}>
+            ออกจากระบบ?
+          </div>
+          <div style={{ fontSize: 12, color: 'var(--text-secondary)', marginBottom: 24, lineHeight: 1.6 }}>
+            คุณต้องการออกจากระบบใช่ไหม?
+          </div>
+          <div style={{ display: 'flex', gap: 8 }}>
+            <button
+              onClick={() => setConfirmLogout(false)}
+              style={{
+                flex: 1, padding: '10px',
+                background: 'none',
+                border: '1px solid var(--border-subtle)',
+                borderRadius: 8, cursor: 'pointer',
+                fontSize: 13, color: 'var(--text-secondary)',
+                fontFamily: "'Balto', 'DM Sans', 'Sarabun', sans-serif",
+                transition: 'border-color 0.15s',
+              }}
+              onMouseEnter={e => (e.currentTarget.style.borderColor = 'var(--text-primary)')}
+              onMouseLeave={e => (e.currentTarget.style.borderColor = 'var(--border-subtle)')}
+            >
+              ยกเลิก
+            </button>
+            <button
+              onClick={doLogout}
+              style={{
+                flex: 1, padding: '10px',
+                background: 'linear-gradient(180deg, #2c2c2c 0%, #000000 100%)',
+                border: 'none',
+                borderRadius: 8, cursor: 'pointer',
+                fontSize: 13, color: '#f9f4ee',
+                fontFamily: "'Balto', 'DM Sans', 'Sarabun', sans-serif",
+                boxShadow: '0 2px 8px rgba(0,0,0,0.28)',
+                transition: 'opacity 0.15s',
+              }}
+              onMouseEnter={e => (e.currentTarget.style.opacity = '0.85')}
+              onMouseLeave={e => (e.currentTarget.style.opacity = '1')}
+            >
+              ออกจากระบบ
+            </button>
+          </div>
+        </div>
+      </div>
+    )}
+  </>
   )
 }

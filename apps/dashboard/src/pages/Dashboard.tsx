@@ -37,10 +37,10 @@ function KPICard({ label, value, sub, positive, icon: Icon }: {
         <div style={{ fontSize: 24, fontWeight: 500, color: 'var(--text-primary)', letterSpacing: '-0.02em', fontFamily: "'Balto', 'DM Sans', 'Sarabun', sans-serif" }}>{value}</div>
         <div style={{ fontSize: 12, marginTop: 4, display: 'flex', alignItems: 'center', gap: 4 }}>
           {positive !== undefined && (positive
-            ? <TrendingUp size={12} color="#22C55E" />
-            : <TrendingDown size={12} color="#EF4444" />
+            ? <TrendingUp size={12} color="#4a7a52" />
+            : <TrendingDown size={12} color="#7a4a4a" />
           )}
-          <span style={{ color: positive === undefined ? 'var(--text-secondary)' : positive ? '#16A34A' : '#DC2626' }}>{sub}</span>
+          <span style={{ color: positive === undefined ? 'var(--text-secondary)' : positive ? '#4a7a52' : '#7a4a4a' }}>{sub}</span>
         </div>
       </div>
     </div>
@@ -202,7 +202,7 @@ export default function Dashboard() {
 
       <div style={{ display: 'grid', gridTemplateColumns: lg ? 'repeat(3,1fr)' : md ? 'repeat(2,1fr)' : '1fr', gap: 14 }}>
         <div style={{ background: 'var(--card-bg)', border: 'var(--card-border)', borderRadius: 12, boxShadow: 'var(--card-shadow)', padding: '20px 24px' }}>
-          <div style={{ fontSize: 11, color: 'var(--text-secondary)', fontWeight: 500, marginBottom: 14, letterSpacing: '0.05em' }}>MEMBERS BY TIER</div>
+          <div style={{ fontSize: 11, color: 'var(--text-secondary)', fontWeight: 500, marginBottom: 14 }}>Members by tier</div>
           {tierDots.map(t => (
             <div key={t.label} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 10 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
@@ -215,7 +215,7 @@ export default function Dashboard() {
         </div>
 
         <div style={{ background: 'var(--card-bg)', border: 'var(--card-border)', borderRadius: 12, boxShadow: 'var(--card-shadow)', padding: '20px 24px' }}>
-          <div style={{ fontSize: 11, color: 'var(--text-secondary)', fontWeight: 500, marginBottom: 14, letterSpacing: '0.05em' }}>SALES CHANNEL</div>
+          <div style={{ fontSize: 11, color: 'var(--text-secondary)', fontWeight: 500, marginBottom: 14 }}>Sales channel</div>
           {[{ label: 'In-Store', pct: 65 }, { label: 'Delivery', pct: 25 }, { label: 'Online', pct: 10 }].map((c, i) => (
             <div key={c.label} style={{ marginBottom: 10 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
@@ -230,7 +230,7 @@ export default function Dashboard() {
         </div>
 
         <div style={{ background: 'var(--card-bg)', border: 'var(--card-border)', borderRadius: 12, boxShadow: 'var(--card-shadow)', padding: '20px 24px' }}>
-          <div style={{ fontSize: 11, color: 'var(--text-secondary)', fontWeight: 500, marginBottom: 14, letterSpacing: '0.05em' }}>TEAM</div>
+          <div style={{ fontSize: 11, color: 'var(--text-secondary)', fontWeight: 500, marginBottom: 14 }}>Team</div>
           {[
             { label: 'Baristas',       count: teamSummary.baristas },
             { label: 'Management',     count: teamSummary.management },
@@ -243,7 +243,7 @@ export default function Dashboard() {
           ))}
           <div style={{ borderTop: '1px solid var(--border-subtle)', marginTop: 8, paddingTop: 10, display: 'flex', justifyContent: 'space-between' }}>
             <span style={{ fontSize: 13, color: 'var(--text-secondary)' }}>Total</span>
-            <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--text-primary)' }}>{teamSummary.total}</span>
+            <span style={{ fontSize: 13, fontWeight: 500, color: 'var(--text-primary)' }}>{teamSummary.total}</span>
           </div>
         </div>
       </div>

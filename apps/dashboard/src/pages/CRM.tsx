@@ -20,17 +20,17 @@ const TIER_HEX: Record<string, string> = {
 }
 
 const STATUS_CFG: Record<string, { label: string; color: string; bg: string; border: string }> = {
-  active:  { label: 'Active',   color: '#16A34A', bg: '#f0fdf4', border: '#bbf7d0' },
-  at_risk: { label: 'At-risk',  color: '#D97706', bg: '#fffbeb', border: '#fde68a' },
-  new:     { label: 'New',      color: '#1D4ED8', bg: '#eff6ff', border: '#bfdbfe' },
-  churned: { label: 'Churned',  color: '#DC2626', bg: '#fef2f2', border: '#fecaca' },
+  active:  { label: 'Active',   color: '#4a7a52', bg: 'rgba(74,122,82,0.08)',   border: 'rgba(74,122,82,0.22)'   },
+  at_risk: { label: 'At-risk',  color: '#7a6040', bg: 'rgba(122,96,64,0.08)',   border: 'rgba(122,96,64,0.22)'   },
+  new:     { label: 'New',      color: '#4a6080', bg: 'rgba(74,96,128,0.08)',   border: 'rgba(74,96,128,0.22)'   },
+  churned: { label: 'Churned',  color: '#7a4a4a', bg: 'rgba(122,74,74,0.08)',   border: 'rgba(122,74,74,0.22)'   },
 }
 
 const LIFECYCLE_CFG: Record<string, { label: string; color: string }> = {
-  new:     { label: 'New',     color: '#3B82F6' },
-  active:  { label: 'Active',  color: '#22C55E' },
-  atRisk:  { label: 'At-risk', color: '#F59E0B' },
-  churned: { label: 'Churned', color: '#EF4444' },
+  new:     { label: 'New',     color: '#4a6080' },
+  active:  { label: 'Active',  color: '#4a7a52' },
+  atRisk:  { label: 'At-risk', color: '#7a6040' },
+  churned: { label: 'Churned', color: '#7a4a4a' },
 }
 
 const LIFECYCLE_TIPS: Record<string, string> = {
@@ -321,7 +321,7 @@ export default function CRM() {
               <div style={{ display: 'flex', border: '1px solid var(--border-subtle)', borderRadius: 8, overflow: 'hidden' }}>
                 {(['csv', 'xlsx'] as const).map((fmt, i) => (
                   <button key={fmt} onClick={() => setExportFmt(fmt)}
-                    style={{ ...pill(exportFmt === fmt), borderLeft: i > 0 ? '1px solid var(--border-subtle)' : 'none', padding: '6px 14px', fontSize: 11, textTransform: 'uppercase' as const, letterSpacing: '0.04em' }}>
+                    style={{ ...pill(exportFmt === fmt), borderLeft: i > 0 ? '1px solid var(--border-subtle)' : 'none', padding: '6px 14px', fontSize: 11 }}>
                     {fmt}
                   </button>
                 ))}
@@ -330,8 +330,8 @@ export default function CRM() {
                 style={{
                   display: 'flex', alignItems: 'center', gap: 6,
                   padding: '8px 18px', fontSize: 12, fontWeight: 500,
-                  background: dlDone ? 'rgba(34,197,94,0.12)' : downloading ? 'var(--bar-track)' : 'linear-gradient(180deg,#2c2c2c 0%,#000 100%)',
-                  color: dlDone ? '#16A34A' : downloading ? 'var(--text-secondary)' : '#f9f4ee',
+                  background: dlDone ? 'rgba(200,169,126,0.15)' : downloading ? 'var(--bar-track)' : 'linear-gradient(180deg,#2c2c2c 0%,#000 100%)',
+                  color: dlDone ? '#c8a97e' : downloading ? 'var(--text-secondary)' : '#f9f4ee',
                   border: dlDone ? '1px solid rgba(34,197,94,0.3)' : 'none',
                   borderRadius: 8, cursor: downloading ? 'default' : 'pointer',
                   fontFamily: "'Balto','DM Sans',sans-serif",
@@ -375,7 +375,7 @@ export default function CRM() {
         <div style={{ width: 1, height: 20, background: 'var(--border-subtle)' }} />
 
         <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-          <span style={{ fontSize: 11, color: 'var(--text-muted)', letterSpacing: '0.02em' }}>STATUS</span>
+          <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>Status</span>
           {(['all', 'new', 'active', 'at_risk', 'churned'] as LifecycleFilter[]).map(lf => {
             const cfg = lf !== 'all' ? STATUS_CFG[lf] : null
             const isActive = lifecycleFilter === lf
@@ -401,7 +401,7 @@ export default function CRM() {
         <div style={{ width: 1, height: 20, background: 'var(--border-subtle)' }} />
 
         <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-          <span style={{ fontSize: 11, color: 'var(--text-muted)', letterSpacing: '0.02em' }}>TIER</span>
+          <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>Tier</span>
           {(['all', 'gold', 'silver', 'bronze'] as TierFilter[]).map(tf => {
             const isActive = tierFilter === tf
             const hex = tf !== 'all' ? TIER_HEX[tf] : null
@@ -453,7 +453,7 @@ export default function CRM() {
           <div style={{ fontSize: 28, fontWeight: 500, color: 'var(--text-primary)', letterSpacing: '-0.02em', fontFamily: "'Balto', 'DM Sans', 'Sarabun', sans-serif" }}>
             {kpis.totalMembers.toLocaleString()}
           </div>
-          <div style={{ fontSize: 11, color: kpis.netGrowth >= 0 ? '#16A34A' : '#DC2626', marginTop: 4 }}>
+          <div style={{ fontSize: 11, color: kpis.netGrowth >= 0 ? '#4a7a52' : '#7a4a4a', marginTop: 4 }}>
             {kpis.netGrowth >= 0 ? '+' : ''}{kpis.netGrowth} net this period
           </div>
         </div>
@@ -466,7 +466,7 @@ export default function CRM() {
           <div style={{ fontSize: 28, fontWeight: 500, color: 'var(--text-primary)', letterSpacing: '-0.02em', fontFamily: "'Balto', 'DM Sans', 'Sarabun', sans-serif" }}>
             {kpis.newSum.toLocaleString()}
           </div>
-          <div style={{ fontSize: 11, color: '#DC2626', marginTop: 4 }}>−{kpis.churnSum} churned this period</div>
+          <div style={{ fontSize: 11, color: '#7a4a4a', marginTop: 4 }}>−{kpis.churnSum} churned this period</div>
         </div>
 
         <div style={{ background: 'var(--card-bg)', border: 'var(--card-border)', borderRadius: 12, boxShadow: 'var(--card-shadow)', padding: '20px 24px' }}>

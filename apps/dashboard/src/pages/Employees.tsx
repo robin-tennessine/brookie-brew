@@ -45,8 +45,8 @@ const DEPT_LABEL: Record<string, string> = {
 }
 
 const STATUS_STYLE: Record<string, { label: string; color: string; bg: string; border: string }> = {
-  active:    { label: 'Full-time', color: '#16A34A', bg: '#f0fdf4', border: '#bbf7d0' },
-  part_time: { label: 'Part-time', color: '#92400E', bg: '#fffbeb', border: '#fde68a' },
+  active:    { label: 'Full-time', color: '#4a7a52', bg: 'rgba(74,122,82,0.08)',  border: 'rgba(74,122,82,0.22)'  },
+  part_time: { label: 'Part-time', color: '#7a6040', bg: 'rgba(122,96,64,0.08)', border: 'rgba(122,96,64,0.22)' },
 }
 
 function tenureMonths(startDate: string): number {
@@ -199,8 +199,8 @@ export default function Employees() {
   const MONTHS_EN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']
 
   function CoverageCell({ status }: { status: 'covered' | 'flex' | 'gap' }) {
-    if (status === 'covered') return <span style={{ fontSize: 13, color: '#16A34A', fontWeight: 600 }}>✓</span>
-    if (status === 'flex') return <span style={{ fontSize: 11, color: '#D97706', fontWeight: 500 }}>flex</span>
+    if (status === 'covered') return <span style={{ fontSize: 13, color: '#4a7a52', fontWeight: 600 }}>✓</span>
+    if (status === 'flex') return <span style={{ fontSize: 11, color: '#7a6040', fontWeight: 500 }}>flex</span>
     return <span style={{ fontSize: 13, color: 'var(--text-muted)' }}>—</span>
   }
 
@@ -287,7 +287,6 @@ export default function Employees() {
                       borderLeft: i > 0 ? '1px solid var(--border-subtle)' : 'none', border: 'none',
                       background: exportFmt === fmt ? 'var(--text-primary)' : 'transparent',
                       color: exportFmt === fmt ? (theme === 'dark' ? '#0d0b09' : '#f9f4ee') : 'var(--text-secondary)',
-                      textTransform: 'uppercase' as const, letterSpacing: '0.04em',
                       fontFamily: "'Balto','DM Sans',sans-serif", transition: 'all 0.15s',
                     }}>
                     {fmt}
@@ -298,9 +297,9 @@ export default function Employees() {
                 style={{
                   display: 'flex', alignItems: 'center', gap: 6,
                   padding: '8px 18px', fontSize: 12, fontWeight: 500,
-                  background: dlDone ? 'rgba(34,197,94,0.12)' : downloading ? 'var(--bar-track)' : 'linear-gradient(180deg,#2c2c2c 0%,#000 100%)',
-                  color: dlDone ? '#16A34A' : downloading ? 'var(--text-secondary)' : '#f9f4ee',
-                  border: dlDone ? '1px solid rgba(34,197,94,0.3)' : 'none',
+                  background: dlDone ? 'rgba(200,169,126,0.15)' : downloading ? 'var(--bar-track)' : 'linear-gradient(180deg,#2c2c2c 0%,#000 100%)',
+                  color: dlDone ? '#c8a97e' : downloading ? 'var(--text-secondary)' : '#f9f4ee',
+                  border: dlDone ? '1px solid rgba(200,169,126,0.4)' : 'none',
                   borderRadius: 8, cursor: downloading ? 'default' : 'pointer',
                   fontFamily: "'Balto','DM Sans',sans-serif",
                   boxShadow: dlDone || downloading ? 'none' : '0 2px 8px rgba(0,0,0,0.28)',
@@ -393,8 +392,8 @@ export default function Employees() {
                     <td style={{ padding: '11px 20px', fontSize: 12, color: 'var(--text-secondary)', whiteSpace: 'nowrap' }}>{BRANCH_NAME[emp.branch]??emp.branch}</td>
                     <td style={{ padding: '11px 20px', fontSize: 12, color: 'var(--text-secondary)', whiteSpace: 'nowrap' }}>{SHIFT_LABEL[emp.shift]??emp.shift}</td>
                     <td style={{ padding: '11px 20px', whiteSpace: 'nowrap' }}>
-                      <span style={{ fontSize: 12, fontWeight: 500, color: isNewHire ? '#D97706' : 'var(--text-primary)' }}>{fmtTenure(tm)}</span>
-                      {isNewHire && <span style={{ fontSize: 10, color: '#D97706', marginLeft: 4 }}>new</span>}
+                      <span style={{ fontSize: 12, fontWeight: 500, color: isNewHire ? '#7a6040' : 'var(--text-primary)' }}>{fmtTenure(tm)}</span>
+                      {isNewHire && <span style={{ fontSize: 10, color: '#7a6040', marginLeft: 4 }}>new</span>}
                     </td>
                     <td style={{ padding: '11px 20px' }}>
                       <span style={{ fontSize: 11, fontWeight: 500, padding: '3px 8px', borderRadius: 4, background: ss.bg, color: ss.color, border: `1px solid ${ss.border}`, whiteSpace: 'nowrap' }}>{ss.label}</span>

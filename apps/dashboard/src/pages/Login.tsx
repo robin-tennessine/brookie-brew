@@ -41,6 +41,29 @@ export default function Login() {
     <>
       <div style={{ position: 'fixed', top: 0, left: 0, right: 0, height: 2, background: 'var(--text-primary)', zIndex: 100 }} />
 
+      {success && (
+        <div style={{
+          position: 'fixed', bottom: 28, left: '50%',
+          transform: 'translateX(-50%)',
+          zIndex: 300,
+          background: 'var(--card-bg)',
+          border: '1px solid var(--border-subtle)',
+          borderLeft: '2px solid #c8a97e',
+          borderRadius: 8,
+          padding: '10px 18px',
+          display: 'flex', alignItems: 'center', gap: 10,
+          fontSize: 12, color: 'var(--text-primary)',
+          backdropFilter: 'blur(20px)',
+          WebkitBackdropFilter: 'blur(20px)',
+          boxShadow: '0 4px 20px rgba(0,0,0,0.08)',
+          whiteSpace: 'nowrap',
+          animation: 'bk-slide-up 0.22s ease-out',
+        }}>
+          <span style={{ color: '#c8a97e', fontSize: 14, lineHeight: 1 }}>✓</span>
+          เข้าสู่ระบบสำเร็จ
+        </div>
+      )}
+
       <button
         onClick={toggle}
         title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}

@@ -41,17 +41,17 @@ const LOC_LABEL: Record<string, string> = {
 }
 
 const STATUS_STYLE: Record<string, { label: string; color: string; bg: string; border: string }> = {
-  normal:   { label: 'Normal',   color: '#16A34A', bg: '#f0fdf4', border: '#bbf7d0' },
-  low:      { label: 'Low',      color: '#92400E', bg: '#fffbeb', border: '#fde68a' },
-  critical: { label: 'Critical', color: '#991B1B', bg: '#fff1f2', border: '#fecaca' },
-  out:      { label: 'Out',      color: '#6B7280', bg: '#f9fafb', border: '#e5e7eb' },
-  expiring: { label: 'Expiring', color: '#D97706', bg: '#fff7ed', border: '#fed7aa' },
+  normal:   { label: 'Normal',   color: '#4a7a52', bg: 'rgba(74,122,82,0.08)',   border: 'rgba(74,122,82,0.22)'   },
+  low:      { label: 'Low',      color: '#7a6040', bg: 'rgba(122,96,64,0.08)',   border: 'rgba(122,96,64,0.22)'   },
+  critical: { label: 'Critical', color: '#7a4a4a', bg: 'rgba(122,74,74,0.08)',   border: 'rgba(122,74,74,0.22)'   },
+  out:      { label: 'Out',      color: 'var(--text-secondary)', bg: 'var(--table-header-bg)', border: 'var(--border-subtle)' },
+  expiring: { label: 'Expiring', color: '#7a6040', bg: 'rgba(122,96,64,0.08)',   border: 'rgba(122,96,64,0.22)'   },
 }
 
 const MOVE_STYLE: Record<string, { label: string; color: string; bg: string }> = {
-  in:         { label: 'In',   color: '#16A34A', bg: '#f0fdf4' },
-  out:        { label: 'Out',  color: '#6B7280', bg: '#f9fafb' },
-  adjustment: { label: 'Adj', color: '#D97706', bg: '#fff7ed' },
+  in:         { label: 'In',  color: '#4a7a52',              bg: 'rgba(74,122,82,0.08)'  },
+  out:        { label: 'Out', color: 'var(--text-secondary)', bg: 'var(--table-header-bg)' },
+  adjustment: { label: 'Adj', color: '#7a6040',              bg: 'rgba(122,96,64,0.08)'  },
 }
 
 function daysUntilExpiry(expiryDate: string | null): number | null {
@@ -420,7 +420,6 @@ export default function Stock() {
                       borderLeft: i > 0 ? '1px solid var(--border-subtle)' : 'none', border: 'none',
                       background: exportFormat === f ? 'var(--text-primary)' : 'transparent',
                       color: exportFormat === f ? (theme === 'dark' ? '#0d0b09' : '#f9f4ee') : 'var(--text-secondary)',
-                      textTransform: 'uppercase' as const, letterSpacing: '0.04em',
                       fontFamily: "'Balto','DM Sans',sans-serif", transition: 'all 0.15s',
                     }}>
                     {f}
@@ -431,9 +430,9 @@ export default function Stock() {
                 style={{
                   display: 'flex', alignItems: 'center', gap: 6,
                   padding: '8px 18px', fontSize: 12, fontWeight: 500,
-                  background: dlDone ? 'rgba(34,197,94,0.12)' : downloading ? 'var(--bar-track)' : 'linear-gradient(180deg,#2c2c2c 0%,#000 100%)',
-                  color: dlDone ? '#16A34A' : downloading ? 'var(--text-secondary)' : '#f9f4ee',
-                  border: dlDone ? '1px solid rgba(34,197,94,0.3)' : 'none',
+                  background: dlDone ? 'rgba(200,169,126,0.15)' : downloading ? 'var(--bar-track)' : 'linear-gradient(180deg,#2c2c2c 0%,#000 100%)',
+                  color: dlDone ? '#c8a97e' : downloading ? 'var(--text-secondary)' : '#f9f4ee',
+                  border: dlDone ? '1px solid rgba(200,169,126,0.4)' : 'none',
                   borderRadius: 8, cursor: downloading ? 'default' : 'pointer',
                   fontFamily: "'Balto','DM Sans',sans-serif",
                   boxShadow: dlDone || downloading ? 'none' : '0 2px 8px rgba(0,0,0,0.28)',
@@ -455,10 +454,10 @@ export default function Stock() {
         {[
           { label: 'Total SKUs',       value: String(stockItems.length),    sub: `${new Set(stockItems.map(i => i.category)).size} categories`, color: 'var(--text-primary)' },
           { label: 'Inventory Value',  value: `฿${fmt(inventoryValue)}`,   sub: 'at cost price',      color: 'var(--text-primary)' },
-          { label: 'Reorder Needed',   value: String(reorderItems.length), sub: 'low / critical / out',color: '#D97706' },
-          { label: 'Out of Stock',     value: String(outOfStock),          sub: 'items at zero',      color: '#991B1B' },
-          { label: 'Expiring ≤14d',   value: String(expiringItems.length),sub: 'check soon',         color: '#D97706' },
-          { label: 'Avg Expiry',       value: avgExpiryDays !== null ? `${avgExpiryDays}d` : '—', sub: 'among expiring', color: avgExpiryDays !== null && avgExpiryDays <= 7 ? '#991B1B' : 'var(--text-primary)' },
+          { label: 'Reorder Needed',   value: String(reorderItems.length), sub: 'low / critical / out',color: '#7a6040' },
+          { label: 'Out of Stock',     value: String(outOfStock),          sub: 'items at zero',      color: '#7a4a4a' },
+          { label: 'Expiring ≤14d',   value: String(expiringItems.length),sub: 'check soon',         color: '#7a6040' },
+          { label: 'Avg Expiry',       value: avgExpiryDays !== null ? `${avgExpiryDays}d` : '—', sub: 'among expiring', color: avgExpiryDays !== null && avgExpiryDays <= 7 ? '#7a4a4a' : 'var(--text-primary)' },
         ].map(s => (
           <div key={s.label} style={{ background: 'var(--card-bg)', border: 'var(--card-border)', borderRadius: 12, boxShadow: 'var(--card-shadow)', padding: '20px 18px' }}>
             <div style={{ fontSize: 11, color: 'var(--text-secondary)', fontWeight: 500, marginBottom: 8, letterSpacing: '0.02em' }}>{s.label}</div>
@@ -521,7 +520,7 @@ export default function Stock() {
           <div style={{ padding: '16px 24px', borderBottom: '1px solid var(--border-subtle)', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
             <div style={{ fontSize: 14, fontWeight: 500, color: 'var(--text-primary)' }}>
               Reorder List
-              <span style={{ fontSize: 12, color: '#D97706', fontWeight: 400, marginLeft: 10 }}>{reorderItems.length} items need attention</span>
+              <span style={{ fontSize: 12, color: '#7a6040', fontWeight: 400, marginLeft: 10 }}>{reorderItems.length} items need attention</span>
             </div>
             <button onClick={exportReorderPO} style={{ fontSize: 12, padding: '6px 14px', borderRadius: 6, border: '1px solid var(--border-subtle)', background: 'transparent', color: 'var(--text-secondary)', cursor: 'pointer', fontFamily: "'Balto', 'DM Sans', 'Sarabun', sans-serif" }}>
               Export PO
@@ -586,7 +585,7 @@ export default function Stock() {
                 const expDays = daysUntilExpiry(item.expiryDate)
                 const sup = suppliers.find(x => x.id === item.supplier)
                 const stockPct = Math.min(100, item.minLevel > 0 ? (item.stock / item.minLevel) * 100 : 100)
-                const barColor = item.stock === 0 ? '#DC2626' : item.stock < item.minLevel ? '#D97706' : '#16A34A'
+                const barColor = item.stock === 0 ? '#7a4a4a' : item.stock < item.minLevel ? '#7a6040' : '#4a7a52'
                 return (
                   <tr key={item.id} style={{ borderBottom: idx < filteredItems.length - 1 ? '1px solid var(--row-divider)' : 'none' }}>
                     <td style={{ padding: '11px 16px', fontSize: 11, color: 'var(--text-muted)', fontFamily: 'monospace', whiteSpace: 'nowrap' }}>{item.sku}</td>
@@ -608,7 +607,7 @@ export default function Stock() {
                     <td style={{ padding: '11px 16px', whiteSpace: 'nowrap' }}>
                       {dl === null
                         ? <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>—</span>
-                        : <span style={{ fontSize: 12, fontWeight: 500, color: dl <= 7 ? '#DC2626' : dl <= 14 ? '#D97706' : 'var(--text-primary)' }}>{dl}d</span>
+                        : <span style={{ fontSize: 12, fontWeight: 500, color: dl <= 7 ? '#7a4a4a' : dl <= 14 ? '#7a6040' : 'var(--text-primary)' }}>{dl}d</span>
                       }
                     </td>
                     <td style={{ padding: '11px 16px' }}>
@@ -621,7 +620,7 @@ export default function Stock() {
                     <td style={{ padding: '11px 16px', fontSize: 12, color: 'var(--text-secondary)', whiteSpace: 'nowrap' }}>{item.lastReceived}</td>
                     <td style={{ padding: '11px 16px', whiteSpace: 'nowrap' }}>
                       {item.expiryDate
-                        ? <span style={{ fontSize: 12, color: expDays !== null && expDays <= 7 ? '#DC2626' : expDays !== null && expDays <= 14 ? '#D97706' : 'var(--text-secondary)' }}>
+                        ? <span style={{ fontSize: 12, color: expDays !== null && expDays <= 7 ? '#7a4a4a' : expDays !== null && expDays <= 14 ? '#7a6040' : 'var(--text-secondary)' }}>
                             {item.expiryDate}{expDays !== null && expDays <= 14 ? ` (${expDays}d)` : ''}
                           </span>
                         : <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>—</span>
@@ -658,11 +657,11 @@ export default function Stock() {
               {categoryHealth.map((row, idx) => (
                 <tr key={row.cat} style={{ borderBottom: idx < categoryHealth.length - 1 ? '1px solid var(--row-divider)' : 'none' }}>
                   <td style={{ padding: '10px 16px', fontSize: 13, color: 'var(--text-primary)', fontWeight: 500 }}>{CAT_LABEL[row.cat] ?? row.cat}</td>
-                  <td style={{ padding: '10px 16px', fontSize: 12, color: row.normal   > 0 ? '#16A34A' : 'var(--text-muted)' }}>{row.normal   || '—'}</td>
-                  <td style={{ padding: '10px 16px', fontSize: 12, color: row.low      > 0 ? '#92400E' : 'var(--text-muted)' }}>{row.low      || '—'}</td>
-                  <td style={{ padding: '10px 16px', fontSize: 12, color: row.critical > 0 ? '#991B1B' : 'var(--text-muted)' }}>{row.critical || '—'}</td>
-                  <td style={{ padding: '10px 16px', fontSize: 12, color: row.out      > 0 ? '#6B7280' : 'var(--text-muted)' }}>{row.out      || '—'}</td>
-                  <td style={{ padding: '10px 16px', fontSize: 12, color: row.expiring > 0 ? '#D97706' : 'var(--text-muted)' }}>{row.expiring || '—'}</td>
+                  <td style={{ padding: '10px 16px', fontSize: 12, color: row.normal   > 0 ? '#4a7a52' : 'var(--text-muted)' }}>{row.normal   || '—'}</td>
+                  <td style={{ padding: '10px 16px', fontSize: 12, color: row.low      > 0 ? '#7a6040' : 'var(--text-muted)' }}>{row.low      || '—'}</td>
+                  <td style={{ padding: '10px 16px', fontSize: 12, color: row.critical > 0 ? '#7a4a4a' : 'var(--text-muted)' }}>{row.critical || '—'}</td>
+                  <td style={{ padding: '10px 16px', fontSize: 12, color: row.out      > 0 ? 'var(--text-secondary)' : 'var(--text-muted)' }}>{row.out      || '—'}</td>
+                  <td style={{ padding: '10px 16px', fontSize: 12, color: row.expiring > 0 ? '#7a6040' : 'var(--text-muted)' }}>{row.expiring || '—'}</td>
                 </tr>
               ))}
             </tbody>
@@ -703,7 +702,7 @@ export default function Stock() {
                       <td style={{ padding: '10px 20px' }}>
                         <span style={{ fontSize: 11, fontWeight: 500, padding: '2px 8px', borderRadius: 4, background: ts.bg, color: ts.color }}>{ts.label}</span>
                       </td>
-                      <td style={{ padding: '10px 20px', fontSize: 13, fontWeight: 500, color: m.qty < 0 ? '#DC2626' : 'var(--text-primary)' }}>{m.qty > 0 ? `+${m.qty}` : m.qty}</td>
+                      <td style={{ padding: '10px 20px', fontSize: 13, fontWeight: 500, color: m.qty < 0 ? '#7a4a4a' : 'var(--text-primary)' }}>{m.qty > 0 ? `+${m.qty}` : m.qty}</td>
                       <td style={{ padding: '10px 20px', fontSize: 12, color: 'var(--text-secondary)' }}>{m.reason}</td>
                       <td style={{ padding: '10px 20px', fontSize: 12, color: 'var(--text-secondary)' }}>{m.user}</td>
                     </tr>

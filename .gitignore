@@ -1,16 +1,19 @@
 # Python
-backend/venv/
-backend/__pycache__/
-backend/**/__pycache__/
-backend/**/*.pyc
-backend/.env
-backend/brookie-brew.db
+apps/api/venv/
+apps/api/.venv/
+apps/api/__pycache__/
+apps/api/**/__pycache__/
+apps/api/**/*.pyc
+apps/api/.env
+apps/api/brookie-brew.db
 *.db
 
 # Node
-frontend/node_modules/
-frontend/dist/
-frontend/.env
+apps/dashboard/node_modules/
+apps/dashboard/dist/
+apps/dashboard/.env
+apps/website/node_modules/
+apps/mobile/node_modules/
 
 # macOS
 .DS_Store
@@ -18,3 +21,8 @@ frontend/.env
 # IDE
 .vscode/
 .idea/
+
+# Claude dev notes (private, not for repo)
+CLAUDE.md
+.claude/
+.agents/

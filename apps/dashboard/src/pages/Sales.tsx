@@ -567,7 +567,7 @@ export default function Sales() {
               <div style={{ display:'flex', border:'1px solid var(--border-subtle)', borderRadius:8, overflow:'hidden' }}>
                 {(['csv','xlsx'] as const).map((fmt, i) => (
                   <button key={fmt} onClick={() => setExportFmt(fmt)}
-                    style={{ ...activePill(exportFmt===fmt), borderLeft:i>0?'1px solid var(--border-subtle)':'none', padding:'6px 14px', fontSize:11, textTransform:'uppercase' as const, letterSpacing:'0.04em' }}>
+                    style={{ ...activePill(exportFmt===fmt), borderLeft:i>0?'1px solid var(--border-subtle)':'none', padding:'6px 14px', fontSize:11 }}>
                     {fmt}
                   </button>
                 ))}
@@ -576,9 +576,9 @@ export default function Sales() {
                 style={{
                   display:'flex', alignItems:'center', gap:6,
                   padding:'8px 18px', fontSize:12, fontWeight:500,
-                  background: dlDone ? 'rgba(34,197,94,0.12)' : downloading ? 'var(--bar-track)' : 'linear-gradient(180deg,#2c2c2c 0%,#000 100%)',
-                  color: dlDone ? '#16A34A' : downloading ? 'var(--text-secondary)' : '#f9f4ee',
-                  border: dlDone ? '1px solid rgba(34,197,94,0.3)' : 'none',
+                  background: dlDone ? 'rgba(200,169,126,0.15)' : downloading ? 'var(--bar-track)' : 'linear-gradient(180deg,#2c2c2c 0%,#000 100%)',
+                  color: dlDone ? '#c8a97e' : downloading ? 'var(--text-secondary)' : '#f9f4ee',
+                  border: dlDone ? '1px solid rgba(200,169,126,0.4)' : 'none',
                   borderRadius:8, cursor: downloading ? 'default' : 'pointer',
                   fontFamily:"'Balto','DM Sans',sans-serif",
                   boxShadow: dlDone || downloading ? 'none' : '0 2px 8px rgba(0,0,0,0.28)',
@@ -761,7 +761,7 @@ export default function Sales() {
             </div>
             <div style={{ fontSize:26, fontWeight:500, color:'var(--text-primary)', letterSpacing:'-0.02em', fontFamily:"'Balto','DM Sans','Sarabun',sans-serif" }}>{k.value}</div>
             <div style={{ marginTop:7, display:'flex', alignItems:'center', gap:6 }}>
-              <span style={{ fontSize:11, fontWeight:600, padding:'2px 7px', borderRadius:4, background:k.pos?'rgba(34,197,94,0.12)':'rgba(239,68,68,0.10)', color:k.pos?'#16A34A':'#DC2626' }}>{k.yoy}</span>
+              <span style={{ fontSize:11, fontWeight:600, padding:'2px 7px', borderRadius:4, background:k.pos?'rgba(74,122,82,0.1)':'rgba(122,74,74,0.1)', color:k.pos?'#4a7a52':'#7a4a4a' }}>{k.yoy}</span>
               <span style={{ fontSize:11, color:'var(--text-muted)' }}>{kpiVsLabel}</span>
             </div>
           </div>
