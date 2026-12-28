@@ -63,34 +63,6 @@ brookie-brew/
 
 ---
 
-## Running locally
-
-**Website**
-```bash
-cd apps/website
-npm install
-npm run dev        # http://localhost:3000
-```
-
-**Dashboard**
-```bash
-cd apps/dashboard
-npm install
-npm run dev        # http://localhost:5173
-```
-
-**API**
-```bash
-cd apps/api
-python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-uvicorn app.main:app --port 8001 --reload
-# Docs at http://localhost:8001/docs
-# Demo credentials: admin@brookie-brew.com / demo
-```
-
----
-
 ## Tech decisions
 
 | Decision | Why |
