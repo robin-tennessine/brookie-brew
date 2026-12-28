@@ -1,0 +1,376 @@
+@import "tailwindcss";
+
+:root {
+  --cream: #f2f0eb;
+  --black: #0a0a0a;
+  --bg: #0a0a0a;
+  --surface: #111111;
+  --surface-2: #1a1a1a;
+  --warm-grey: rgba(255,255,255,0.08);
+  --gold: #ff4814;
+  --text-secondary: #888888;
+  --side-pad: clamp(24px, 5vw, 80px);
+  --max-w: 1280px;
+}
+
+@theme inline {
+  --font-display: var(--font-sans), system-ui, sans-serif;
+  --font-body: var(--font-sans), system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: var(--bg);
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--cream);
+  font-family: var(--font-body);
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: var(--gold);
+  color: var(--black);
+}
+
+/* ── Hero door links (Karo-style 3-column) ────────────────── */
+.hero-door { transition: color 0.16s ease-out; }
+.hero-door:hover { color: var(--gold); }
+.hero-door:last-child { border-right: none !important; }
+.hero-door:hover .door-arrow { transform: translate(6px); }
+.door-arrow { transition: transform 0.16s ease-out; }
+
+/* ── Wave section system (Karo-style flowing transitions) ─── */
+:root {
+  --wave-overlap: 128px;
+}
+@media (max-width: 699px) {
+  :root { --wave-overlap: 80px; }
+}
+
+.wave-section {
+  position: relative;
+  isolation: isolate;
+}
+.wave-section.has-edge {
+  padding-bottom: var(--wave-overlap);
+  clip-path: var(--wave-rest);
+}
+@media (max-width: 699px) {
+  .wave-section.has-edge {
+    clip-path: var(--wave-rest-sm);
+  }
+}
+.wave-section + .wave-section {
+  margin-top: calc(-1 * var(--wave-overlap));
+  padding-top: var(--wave-overlap);
+}
+
+/* ── Light section theme (scoped CSS variable overrides) ───── */
+[data-theme="light"] {
+  --bg: #f2f0eb;
+  --surface: #e8e3dc;
+  --surface-2: #e0dbd3;
+  --cream: #0a0a0a;
+  --text-secondary: #57514b;
+  --warm-grey: rgba(20,18,16,0.12);
+  color: var(--cream);
+}
+
+/* ── Responsive layout ─────────────────────────────────────── */
+
+/* Hero doors */
+@media (max-width: 768px) {
+  .bb-hero-doors { grid-template-columns: 1fr !important; }
+  .hero-door { border-right: none !important; border-bottom: 1px solid var(--warm-grey); padding: 20px 0 !important; }
+  .hero-door:last-child { border-bottom: none !important; }
+}
+
+/* Numbers bar → 2×2 on mobile */
+@media (max-width: 640px) {
+  .bb-numbers { grid-template-columns: repeat(2, 1fr) !important; height: auto !important; padding: 16px 0; }
+  .bb-numbers > div { padding: 16px !important; border-right: none !important; border-bottom: 1px solid var(--warm-grey); }
+  .bb-numbers > div:nth-child(odd) { border-right: 1px solid var(--warm-grey) !important; }
+  .bb-numbers > div:nth-child(3), .bb-numbers > div:nth-child(4) { border-bottom: none !important; }
+}
+
+/* 6-col → 3-col → 2-col */
+@media (max-width: 1024px) { .bb-grid-6 { grid-template-columns: repeat(3, 1fr) !important; } }
+@media (max-width: 640px)  { .bb-grid-6 { grid-template-columns: repeat(2, 1fr) !important; } }
+
+/* 4-col → 2-col */
+@media (max-width: 1024px) { .bb-grid-4 { grid-template-columns: repeat(2, 1fr) !important; } }
+
+/* 3-col → 2-col → 1-col */
+@media (max-width: 1024px) { .bb-grid-3 { grid-template-columns: repeat(2, 1fr) !important; } }
+@media (max-width: 600px)  { .bb-grid-3 { grid-template-columns: 1fr !important; } }
+
+/* Branch rows → stacked on mobile */
+@media (max-width: 900px) {
+  .bb-branch-row { grid-template-columns: 1fr 1fr !important; gap: 32px !important; }
+  .bb-branch-row > div:last-child { grid-column: 1 / -1; display: flex; gap: 12px; }
+}
+@media (max-width: 600px) {
+  .bb-branch-row { grid-template-columns: 1fr !important; }
+}
+
+/* Stats strip → 2-col on mobile */
+@media (max-width: 640px) {
+  .bb-stats-row { grid-template-columns: repeat(2, 1fr) !important; }
+}
+
+/* 2-col section layouts */
+@media (max-width: 900px) {
+  .bb-col-2       { grid-template-columns: 1fr !important; gap: 48px !important; }
+  .bb-col-delivery { grid-template-columns: 1fr !important; gap: 40px !important; }
+}
+
+/* Story layout with vertical rule */
+@media (max-width: 900px) {
+  .bb-col-story    { grid-template-columns: 1fr !important; }
+  .bb-story-rule   { display: none !important; }
+  .bb-story-left   { padding-right: 0 !important; }
+  .bb-story-right  { padding-left: 0 !important; padding-top: 36px; }
+}
+
+/* Footer grid */
+@media (max-width: 768px) { .bb-footer-grid { grid-template-columns: 1fr 1fr !important; gap: 40px !important; } }
+@media (max-width: 480px) { .bb-footer-grid { grid-template-columns: 1fr !important; } }
+
+/* Section vertical padding reduction */
+@media (max-width: 640px) {
+  .bb-pad > div:first-child { padding-top: 56px !important; padding-bottom: 56px !important; }
+}
+
+/* Nav: desktop links hidden on mobile, hamburger shown */
+@media (max-width: 768px) {
+  .bb-nav-links { display: none !important; }
+  .bb-hamburger  { display: flex !important; }
+}
+
+/* Mobile full-screen menu */
+.bb-mobile-menu {
+  display: none;
+  position: fixed;
+  top: 64px; left: 0; right: 0; bottom: 0;
+  background: rgba(10,10,10,0.97);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  z-index: 98;
+  flex-direction: column;
+  padding: 40px var(--side-pad);
+  gap: 0;
+  overflow-y: auto;
+}
+.bb-mobile-menu.open { display: flex; }
+
+/* ── Interaction states ────────────────────────────────────── */
+
+/* Text links → gold on hover */
+.bb-link { transition: color 0.15s ease, opacity 0.15s ease; }
+.bb-link:hover { color: var(--gold) !important; }
+.bb-link:active { opacity: 0.55; }
+
+/* Pill / CTA buttons → dim + press */
+.bb-btn { transition: opacity 0.15s ease, transform 0.12s ease; }
+.bb-btn:hover { opacity: 0.78; }
+.bb-btn:active { transform: scale(0.96); opacity: 0.9; }
+
+/* Nav links → brighten + gold */
+.bb-nav-link { transition: opacity 0.15s ease, color 0.15s ease; }
+.bb-nav-link:hover { opacity: 1 !important; color: var(--gold) !important; }
+
+/* FAQ accordion rows */
+.bb-faq-btn { transition: opacity 0.15s ease; }
+.bb-faq-btn:hover { opacity: 0.72; }
+.bb-faq-btn:active { opacity: 0.45; }
+
+/* ── Product card swap arrows ──────────────────────────────── */
+.bb-arr-icon {
+  transition: background 0.15s ease, transform 0.15s ease, opacity 0.15s ease;
+  opacity: 0.7;
+}
+button:hover .bb-arr-icon {
+  background: rgba(0,0,0,0.6) !important;
+  opacity: 1;
+  transform: scale(1.12);
+}
+button:active .bb-arr-icon {
+  transform: scale(0.88);
+  background: rgba(255,72,20,0.7) !important;
+}
+
+/* ── Sub-page (cream) theme ────────────────────────────────── */
+.sub-page {
+  background: #f9f4ee;
+  color: #0a0a0a;
+  --warm-grey: rgba(0, 0, 0, 0.1);
+  --text-secondary: #57514a;
+}
+
+/* ── Caustics background ───────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .bb-caustics { display: none !important; }
+}
+
+/* ── Custom cursor ─────────────────────────────────────────── */
+@media (pointer: coarse), (pointer: none) {
+  .bb-cur { display: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bb-cur { display: none !important; }
+}
+@media (pointer: fine) {
+  * { cursor: none !important; }
+}
+
+.bb-cur { opacity: 0; }
+
+/* Dot */
+.bb-cur-dot {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ff4814;
+  transition: width .18s ease, height .18s ease, opacity .3s ease;
+  will-change: left, top;
+}
+.bb-cur-dot.bb-cur-hover { width: 0; height: 0; }
+.bb-cur-dot.bb-cur-loading {
+  width: 10px; height: 10px;
+  background: #ff4814;
+  animation: bb-pulse 0.8s ease-in-out infinite alternate;
+}
+
+/* Ring */
+.bb-cur-ring {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1.5px solid #ff4814;
+  background: transparent;
+  transition: width .3s cubic-bezier(0.34,1.56,0.64,1), height .3s cubic-bezier(0.34,1.56,0.64,1), background .2s, opacity .3s ease;
+  will-change: left, top;
+}
+.bb-cur-ring.bb-cur-hover {
+  width: 48px;
+  height: 48px;
+  background: rgba(255,72,20,0.1);
+}
+.bb-cur-ring.bb-cur-loading {
+  animation: bb-arc 1.2s linear infinite;
+  border-color: transparent;
+  border-top-color: #ff4814;
+}
+
+@keyframes bb-pulse {
+  from { transform: translate(-50%,-50%) scale(1); }
+  to   { transform: translate(-50%,-50%) scale(1.5); opacity: 0.6; }
+}
+
+@keyframes bb-steam {
+  0%   { opacity: 0; transform: translateY(0px); }
+  35%  { opacity: 0.9; }
+  100% { opacity: 0; transform: translateY(-8px); }
+}
+@keyframes bb-fill {
+  0%   { transform: scaleY(0.1); }
+  100% { transform: scaleY(1); }
+}
+@keyframes bb-arc {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* ── Cart button press feedback ────────────────────────────── */
+.bb-cart-btn {
+  transition: transform 0.15s ease, opacity 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.bb-cart-btn:active {
+  transform: scale(0.78);
+  opacity: 0.5;
+}
+.bb-cart-btn.pressed {
+  animation: bb-press 0.28s ease forwards;
+}
+@keyframes bb-press {
+  0%   { transform: scale(1);    opacity: 1; }
+  35%  { transform: scale(0.75); opacity: 0.5; }
+  100% { transform: scale(1);    opacity: 1; }
+}
+
+/* ── Cart qty input — hide number spinners ─────────────────── */
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+input[type=number] { -moz-appearance: textfield; }
+
+/* ── Mobile overrides (iPhone / small screens) ─────────────── */
+@media (max-width: 480px) {
+  :root {
+    --side-pad: 20px;
+  }
+
+  /* Page headers */
+  main { padding-top: 56px !important; }
+
+  /* Menu item rows — stack desc below name */
+  .bb-menu-row { grid-template-columns: 1fr auto !important; }
+  .bb-menu-desc { display: none !important; }
+
+  /* Branches rows → single column stack */
+  .bb-branch-row {
+    grid-template-columns: 1fr !important;
+    gap: 20px !important;
+    padding: 28px 0 !important;
+  }
+
+  /* About values → single column */
+  .bb-values-row { grid-template-columns: 1fr !important; gap: 12px !important; }
+
+  /* Wholesale form grid → single column */
+  .bb-form-grid { grid-template-columns: 1fr !important; }
+
+  /* Stats strip → 2×2 */
+  .bb-stats-row { grid-template-columns: repeat(2, 1fr) !important; }
+
+  /* Category tab bars → scrollable, smaller */
+  .bb-tabs button { padding: 8px 14px !important; font-size: 13px !important; }
+
+  /* General padding reduction on sections */
+  [style*="paddingTop: 72"] { padding-top: 48px !important; }
+  [style*="paddingBottom: 96"] { padding-bottom: 64px !important; }
+}
+
+/* Minimum tap target on all interactive elements on touch */
+@media (pointer: coarse) {
+  button, a {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}

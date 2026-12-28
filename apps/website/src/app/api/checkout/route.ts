@@ -1,0 +1,30 @@
+export const runtime = 'edge';
+
+import Stripe from 'stripe';
+import { NextRequest, NextResponse } from 'next/server';
+
+const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
+
+export async function POST(req: NextRequest) {
+  const { items } = await req.json() as {
+    items: { name: string; price: number; qty: number }[];
+  };
+
+  const baseUrl = process.env.NEXT_PUBLIC_URL ?? 'http://localhost:3001';
+
+  const session = await stripe.checkout.sessions.create({
+    mode: 'payment',
+    line_items: items.map(item => ({
+      price_data: {
+        currency: 'thb',
+        product_data: { name: item.name },
+        unit_amount: item.price * 100,
+      },
+      quantity: item.qty,
+    })),
+    success_url: `${baseUrl}/order/success`,
+    cancel_url: `${baseUrl}/order/cancel`,
+  });
+
+  return NextResponse.json({ url: session.url });
+}

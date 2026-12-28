@@ -13,6 +13,7 @@ apps/dashboard/node_modules/
 apps/dashboard/dist/
 apps/dashboard/.env
 apps/website/node_modules/
+apps/website/.next/
 apps/mobile/node_modules/
 
 # macOS
