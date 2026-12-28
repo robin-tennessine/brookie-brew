@@ -25,6 +25,8 @@ Brand and e-commerce site for the customer-facing experience.
 ### 2. Management dashboard (`apps/dashboard/`)
 Internal analytics and operations tool for staff and management.
 
+> **Demo login:** `admin@brookie-brew.com` / `demo`
+
 **Stack:** Vite · React · TypeScript · Chart.js · Cloudflare Workers
 
 - **Overview** — revenue KPIs, monthly trend chart, top products, member tiers, branch/year filter
