@@ -11,7 +11,8 @@ export async function POST(req: NextRequest) {
     memberEmail?: string;
   };
 
-  const baseUrl = process.env.NEXT_PUBLIC_URL ?? 'http://localhost:3001';
+  const origin = req.headers.get('origin') ?? req.headers.get('referer')?.replace(/\/$/, '') ?? 'http://localhost:3001';
+  const baseUrl = process.env.NEXT_PUBLIC_URL ?? origin;
 
   const session = await stripe.checkout.sessions.create({
     mode: 'payment',

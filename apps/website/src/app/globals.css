@@ -325,6 +325,16 @@ button:active .bb-arr-icon {
   100% { transform: scale(1);    opacity: 1; }
 }
 
+/* ── Member modal inputs ───────────────────────────────────── */
+.bb-modal-input:hover {
+  border-color: rgba(255,255,255,0.25) !important;
+  background: rgba(255,255,255,0.08) !important;
+}
+.bb-modal-input:focus {
+  border-color: rgba(242,240,235,0.5) !important;
+  background: rgba(255,255,255,0.08) !important;
+}
+
 /* ── Cart qty input — hide number spinners ─────────────────── */
 input[type=number]::-webkit-inner-spin-button,
 input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }

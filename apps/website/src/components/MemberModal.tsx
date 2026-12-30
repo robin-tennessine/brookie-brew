@@ -44,6 +44,7 @@ export default function MemberModal({ onClose }: { onClose: () => void }) {
     fontWeight: 300,
     color: '#f2f0eb',
     outline: 'none',
+    transition: 'border-color 0.15s ease, background 0.15s ease',
   };
 
   return (
@@ -118,12 +119,12 @@ export default function MemberModal({ onClose }: { onClose: () => void }) {
         <form onSubmit={submit} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
           {tab === 'register' && (
             <>
-              <input placeholder="Full name" value={form.name} onChange={set('name')} required style={inputStyle} />
-              <input placeholder="Phone number" value={form.phone} onChange={set('phone')} style={inputStyle} />
+              <input placeholder="Full name" value={form.name} onChange={set('name')} required className="bb-modal-input" style={inputStyle} />
+              <input placeholder="Phone number" value={form.phone} onChange={set('phone')} className="bb-modal-input" style={inputStyle} />
             </>
           )}
-          <input type="email" placeholder="Email" value={form.email} onChange={set('email')} required style={inputStyle} />
-          <input type="password" placeholder="Password" value={form.password} onChange={set('password')} required style={inputStyle} />
+          <input type="email" placeholder="Email" value={form.email} onChange={set('email')} required className="bb-modal-input" style={inputStyle} />
+          <input type="password" placeholder="Password" value={form.password} onChange={set('password')} required className="bb-modal-input" style={inputStyle} />
 
           {error && (
             <p style={{ fontFamily: 'var(--font-body)', fontSize: 12, color: '#ff6b6b', margin: 0 }}>{error}</p>
