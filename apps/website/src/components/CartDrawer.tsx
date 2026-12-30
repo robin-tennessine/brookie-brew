@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import { useCart } from '@/context/CartContext';
+import { useMember } from '@/context/MemberContext';
 import SlideFillButton from './SlideFillButton';
 
 function press(e: React.MouseEvent | React.TouchEvent) {
@@ -14,6 +15,7 @@ function press(e: React.MouseEvent | React.TouchEvent) {
 
 export default function CartDrawer() {
   const { items, removeItem, updateQty, clearCart, total, count, isOpen, setOpen } = useCart();
+  const { member } = useMember();
   const [loading, setLoading] = useState(false);
 
   const checkout = async () => {
@@ -22,7 +24,10 @@ export default function CartDrawer() {
       const res = await fetch('/api/checkout', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ items: items.map(i => ({ name: i.name, price: i.price, qty: i.qty })) }),
+        body: JSON.stringify({
+          items: items.map(i => ({ name: i.name, price: i.price, qty: i.qty })),
+          memberEmail: member?.email,
+        }),
       });
       const { url } = await res.json();
       window.location.href = url;

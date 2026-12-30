@@ -68,6 +68,7 @@ class Member(Base):
     name = Column(String, nullable=False)
     email = Column(String, unique=True, index=True, nullable=False)
     phone = Column(String)
+    hashed_password = Column(String, nullable=True)  # null = in-store/Line member, no website login yet
     tier = Column(Enum(MemberTier), default=MemberTier.bronze)
     points = Column(Integer, default=0)
     total_spend = Column(Float, default=0)

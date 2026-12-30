@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Cormorant, Jost } from 'next/font/google';
 import CustomCursor from '@/components/CustomCursor';
 import { CartProvider } from '@/context/CartContext';
+import { MemberProvider } from '@/context/MemberContext';
 import CartDrawer from '@/components/CartDrawer';
 import CausticsBackground from '@/components/CausticsBackground';
 import './globals.css';
@@ -37,12 +38,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${cormorant.variable} ${jost.variable}`}>
       <body>
-        <CartProvider>
-          <CausticsBackground />
-          <CustomCursor />
-          <CartDrawer />
-          {children}
-        </CartProvider>
+        <MemberProvider>
+          <CartProvider>
+            <CausticsBackground />
+            <CustomCursor />
+            <CartDrawer />
+            {children}
+          </CartProvider>
+        </MemberProvider>
       </body>
     </html>
   );

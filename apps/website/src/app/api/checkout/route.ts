@@ -6,8 +6,9 @@ import { NextRequest, NextResponse } from 'next/server';
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
 
 export async function POST(req: NextRequest) {
-  const { items } = await req.json() as {
+  const { items, memberEmail } = await req.json() as {
     items: { name: string; price: number; qty: number }[];
+    memberEmail?: string;
   };
 
   const baseUrl = process.env.NEXT_PUBLIC_URL ?? 'http://localhost:3001';
@@ -22,6 +23,7 @@ export async function POST(req: NextRequest) {
       },
       quantity: item.qty,
     })),
+    metadata: memberEmail ? { member_email: memberEmail } : {},
     success_url: `${baseUrl}/order/success`,
     cancel_url: `${baseUrl}/order/cancel`,
   });

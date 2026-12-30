@@ -7,7 +7,7 @@ from slowapi import _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
 from app.core.config import settings
 from app.core.limiter import limiter
-from app.routes import auth, dashboard, sales, crm, stock, employees, branches, export
+from app.routes import auth, dashboard, sales, crm, stock, employees, branches, export, member_auth, webhooks
 
 
 @asynccontextmanager
@@ -46,7 +46,9 @@ app.include_router(crm.router, prefix="/api/crm", tags=["crm"])
 app.include_router(stock.router, prefix="/api/stock", tags=["stock"])
 app.include_router(employees.router, prefix="/api/employees", tags=["employees"])
 app.include_router(branches.router, prefix="/api/branches", tags=["branches"])
-app.include_router(export.router,   prefix="/api/export",   tags=["export"])
+app.include_router(export.router,      prefix="/api/export",    tags=["export"])
+app.include_router(member_auth.router, prefix="/api/members",   tags=["members"])
+app.include_router(webhooks.router,    prefix="/api/webhooks",  tags=["webhooks"])
 
 
 @app.get("/")

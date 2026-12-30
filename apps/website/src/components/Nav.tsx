@@ -5,6 +5,8 @@ import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { ShoppingCart } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
+import { useMember } from '@/context/MemberContext';
+import MemberModal from './MemberModal';
 
 const links = [
   { label: 'Menu', href: '/menu' },
@@ -16,8 +18,10 @@ const links = [
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [showMemberModal, setShowMemberModal] = useState(false);
   const pathname = usePathname();
   const cart = useCart();
+  const { member } = useMember();
   const isSubPage = pathname !== '/';
   const showBg = scrolled || isSubPage;
 
@@ -70,8 +74,37 @@ export default function Nav() {
           ))}
         </div>
 
-        {/* Right: cart + hamburger */}
+        {/* Right: member + cart + hamburger */}
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+          {/* Member login / account */}
+          <div className="bb-nav-links">
+            {member ? (
+              <Link href="/account" style={{
+                fontFamily: 'var(--font-body)', fontWeight: 400, fontSize: 13,
+                color: 'rgba(242,240,235,0.6)',
+                background: 'rgba(255,255,255,0.06)',
+                padding: '6px 14px', borderRadius: 100,
+              }}>
+                {member.name.split(' ')[0]}
+                <span style={{ color: 'var(--gold)', marginLeft: 4 }}>
+                  {member.tier === 'gold' ? '★' : member.tier === 'silver' ? '◆' : '●'}
+                </span>
+              </Link>
+            ) : (
+              <button
+                onClick={() => setShowMemberModal(true)}
+                style={{
+                  background: 'none', border: '1px solid rgba(255,255,255,0.15)',
+                  cursor: 'pointer', borderRadius: 100,
+                  fontFamily: 'var(--font-body)', fontWeight: 400, fontSize: 13,
+                  color: 'rgba(242,240,235,0.6)', padding: '6px 14px',
+                }}
+              >
+                Login
+              </button>
+            )}
+          </div>
+
           <button
             aria-label="Cart"
             className="bb-btn"
@@ -108,6 +141,8 @@ export default function Nav() {
           </button>
         </div>
       </nav>
+
+      {showMemberModal && <MemberModal onClose={() => setShowMemberModal(false)} />}
 
       {/* Mobile menu overlay */}
       <div className={`bb-mobile-menu${menuOpen ? ' open' : ''}`}>
